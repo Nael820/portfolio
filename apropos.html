@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>À Propos - Nael Doelsch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body { font-family: 'Lato', sans-serif; }
+      h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+      .photo-frame {
+        position: relative;
+        overflow: hidden;
+        border-radius: 2px;
+      }
+      .photo-frame::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(255,255,255,0.07) 0%, transparent 60%);
+        pointer-events: none;
+      }
+      .photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.6s ease;
+      }
+      .photo-frame:hover img { transform: scale(1.04); }
+
+      .divider-line {
+        width: 60px;
+        height: 2px;
+        background: rgba(255,255,255,0.5);
+        margin: 1.5rem 0;
+      }
+
+      @keyframes fadeUp {
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .anim {
+        animation: fadeUp 0.9s ease forwards;
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      .skill-tag {
+        display: inline-block;
+        border: 1px solid rgba(255,255,255,0.35);
+        color: rgba(255,255,255,0.85);
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0.3rem 0.85rem;
+        border-radius: 2px;
+        margin: 0.25rem;
+        transition: background 0.2s;
+      }
+      .skill-tag:hover { background: rgba(255,255,255,0.12); }
+    </style>
+  </head>
+  <body class="bg-cover bg-center bg-fixed min-h-screen" style="background-image: url('/image/fond.jpg');">
+
+    <div id="app"></div>
+
+    <div class="pt-2 relative z-10 flex flex-col min-h-screen">
+
+      <main class="flex-1 max-w-5xl mx-auto w-full px-6 pt-10 pb-20">
+
+        <!-- Titre -->
+        <div class="text-center mb-24" style="display: inline-block; left: 50%; position: relative; transform: translateX(-50%);">
+          <h1 class="text-3xl md:text-5xl font-bold text-white" style="letter-spacing: 0.15em;">
+            À Propos
+          </h1>
+          <div style="margin: 1rem auto 0; height: 2px; background: rgba(255,255,255,0.5);"></div>
+        </div>
+
+        <!-- Deux photos -->
+        <div class="anim flex gap-4 md:gap-6 mb-14" style="animation-delay: 0.15s; height: 220px;">
+          <div class="photo-frame flex-1" style="box-shadow: 0 20px 60px rgba(0,0,0,0.5); background: #fff; display: flex; align-items: center; justify-content: center; padding: 1.5rem;">
+            <img src="/image/my-digital-school.png" alt="My Digital School" style="object-fit: contain; width: 100%; height: 100%;" />
+          </div>
+          <div class="photo-frame flex-1" style="box-shadow: 0 20px 60px rgba(0,0,0,0.5); background: #fff; display: flex; align-items: center; justify-content: center; padding: 1.5rem;">
+            <img src="/image/lycee-de-la-salle.jpg" alt="Lycée de la Salle" style="object-fit: contain; width: 100%; height: 100%;" />
+          </div>
+        </div>
+
+        <!-- Texte -->
+        <div class="anim grid md:grid-cols-2 gap-12 md:gap-20" style="animation-delay: 0.3s;">
+          <div>
+            <div class="divider-line"></div>
+            <h2 class="text-2xl md:text-3xl text-white mb-4">Mon parcours</h2>
+            <p class="text-white/75 leading-relaxed font-light mb-4">
+              J'ai débuté mon cursus par un Bac STI2D au lycée Ozanam de Cesson-Sévigné, qui m'a donné mes premières bases en informatique. J'ai ensuite intégré un BTS SIO option SLAM au lycée de la Salle à Rennes, où j'ai pu me spécialiser dans le développement logiciel.
+            </p>
+            <p class="text-white/75 leading-relaxed font-light">
+              Je poursuis aujourd'hui en Bachelor Informatique à My Digital School Rennes, et j'envisage de continuer vers un Mastère Développeur Full Stack dans le même établissement. Ce parcours m'a permis d'explorer aussi bien le front-end que le back-end, avec une sensibilité particulière pour le design et l'expérience utilisateur.
+            </p>
+          </div>
+          <div>
+            <div class="divider-line"></div>
+            <h2 class="text-2xl md:text-3xl text-white mb-4">Mes compétences</h2>
+            <p class="text-white/75 leading-relaxed font-light mb-6">
+              À l'aise aussi bien sur des projets créatifs que techniques, je maîtrise un ensemble d'outils modernes pour concevoir des solutions complètes et soignées.
+            </p>
+<div>
+  <span class="skill-tag">HTML / CSS</span>
+  <span class="skill-tag">JavaScript</span>
+  <span class="skill-tag">Vue.js</span>
+  <span class="skill-tag">React</span>
+  <span class="skill-tag">Node.js</span>
+  <span class="skill-tag">Figma</span>
+  <span class="skill-tag">UI / UX</span>
+  <span class="skill-tag">Git</span>
+  <span class="skill-tag">PHP</span>
+  <span class="skill-tag">Symfony</span>
+  <span class="skill-tag">Bootstrap</span>
+  <span class="skill-tag">Tailwind</span>
+  <span class="skill-tag">OWASP</span>
+  <span class="skill-tag">Design Thinking</span>
+</div>
+          </div>
+        </div>
+
+<!-- Citation -->
+<div class="anim mt-16 text-center" style="animation-delay: 0.45s;">
+  <p class="text-white/40 text-4xl font-serif italic leading-none mb-3">"</p>
+  <p class="text-white/70 text-lg md:text-xl font-light italic max-w-2xl mx-auto leading-relaxed">
+    Code is like humor. When you have to explain it, it's bad.
+  </p>
+  <p class="text-white/40 text-sm mt-4 tracking-widest uppercase">— Cory House</p>
+</div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="mt-20 bg-white text-black py-8">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-32">
+            <div class="text-center md:text-left">
+              <h3 class="text-2xl font-bold mb-2">Nael Doelsch</h3>
+              <p class="mb-1">Email : ndoelsch@gmail.com</p>
+              <p class="mb-1">Téléphone : +33 7 69 49 29 83</p>
+              <p>Localisation : Rennes, France</p>
+            </div>
+            <div class="hidden md:block h-24 w-px bg-gray-400"></div>
+            <a href="/contact" class="bg-black text-white px-8 py-3 rounded-lg font-bold hover:bg-gray-800 transition-colors duration-300">
+              Prendre contact
+            </a>
+          </div>
+          <div class="text-center mt-8 pt-6 border-t border-gray-300">
+            <p>&copy; 2025 Nael Doelsch. Tous droits réservés.</p>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

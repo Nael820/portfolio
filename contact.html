@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact - Nael Doelsch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body { font-family: 'Lato', sans-serif; }
+      h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+      @keyframes fadeUp {
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .anim {
+        animation: fadeUp 0.9s ease forwards;
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      .divider-line {
+        width: 60px;
+        height: 2px;
+        background: rgba(255,255,255,0.5);
+        margin: 1.5rem 0;
+      }
+
+      .form-input {
+        width: 100%;
+        background: rgba(255,255,255,0.07);
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 4px;
+        color: white;
+        font-family: 'Lato', sans-serif;
+        font-weight: 300;
+        font-size: 0.95rem;
+        padding: 0.85rem 1.1rem;
+        outline: none;
+        transition: border-color 0.25s, background 0.25s;
+      }
+      .form-input::placeholder { color: rgba(255,255,255,0.3); }
+      .form-input:focus {
+        border-color: rgba(255,255,255,0.55);
+        background: rgba(255,255,255,0.11);
+      }
+
+      .info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.6rem;
+      }
+      .info-icon {
+        width: 38px;
+        height: 38px;
+        border: 1px solid rgba(255,255,255,0.25);
+        border-radius: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+    </style>
+  </head>
+  <body class="bg-cover bg-center bg-fixed min-h-screen" style="background-image: url('/image/fond.jpg');">
+
+    <div id="app"></div>
+
+    <div class="pt-2 relative z-10 flex flex-col min-h-screen">
+      <main class="flex-1 max-w-5xl mx-auto w-full px-6 pt-10 pb-20">
+
+        <!-- Titre -->
+        <div class="text-center mb-24" style="display: inline-block; left: 50%; position: relative; transform: translateX(-50%);">
+          <h1 class="text-3xl md:text-5xl font-bold text-white" style="letter-spacing: 0.15em;">
+            Contact
+          </h1>
+          <div style="margin: 1rem auto 0; height: 2px; background: rgba(255,255,255,0.5);"></div>
+        </div>
+
+        <!-- Contenu -->
+        <div class="anim grid md:grid-cols-2 gap-12 md:gap-20" style="animation-delay: 0.15s;">
+
+          <!-- Colonne gauche : infos -->
+          <div>
+            <div class="divider-line"></div>
+            <h2 class="text-2xl md:text-3xl text-white mb-6">Me contacter</h2>
+            <p class="text-white/70 leading-relaxed font-light mb-10">
+              Vous avez un projet en tête, une opportunité à me proposer ou simplement envie d'échanger ? N'hésitez pas à me contacter, je vous répondrai dans les plus brefs délais.
+            </p>
+
+            <div class="info-item">
+              <div class="info-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-white/40 text-xs uppercase tracking-widest mb-1" style="letter-spacing: 0.18em;">Email</p>
+                <a href="mailto:ndoelsch@gmail.com" class="text-white/80 font-light hover:text-white transition-colors duration-200">ndoelsch@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l.98-.88a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-white/40 text-xs uppercase tracking-widest mb-1" style="letter-spacing: 0.18em;">Téléphone</p>
+                <a href="tel:+33769492983" class="text-white/80 font-light hover:text-white transition-colors duration-200">+33 7 69 49 29 83</a>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-white/40 text-xs uppercase tracking-widest mb-1" style="letter-spacing: 0.18em;">Localisation</p>
+                <p class="text-white/80 font-light">Rennes, France</p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Colonne droite : formulaire -->
+          <div>
+            <div class="divider-line"></div>
+            <h2 class="text-2xl md:text-3xl text-white mb-6">Envoyer un message</h2>
+
+            <form action="https://formspree.io/f/mlgwlkjq" method="POST" class="flex flex-col gap-5">
+
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="text-white/40 text-xs uppercase tracking-widest block mb-2" style="letter-spacing: 0.18em;">Prénom</label>
+                  <input type="text" name="prenom" placeholder="Jean" class="form-input" required />
+                </div>
+                <div>
+                  <label class="text-white/40 text-xs uppercase tracking-widest block mb-2" style="letter-spacing: 0.18em;">Nom</label>
+                  <input type="text" name="nom" placeholder="Dupont" class="form-input" required />
+                </div>
+              </div>
+
+              <div>
+                <label class="text-white/40 text-xs uppercase tracking-widest block mb-2" style="letter-spacing: 0.18em;">Email</label>
+                <input type="email" name="email" placeholder="jean.dupont@email.com" class="form-input" required />
+              </div>
+
+              <div>
+                <label class="text-white/40 text-xs uppercase tracking-widest block mb-2" style="letter-spacing: 0.18em;">Sujet</label>
+                <input type="text" name="sujet" placeholder="Proposition d'alternance, projet..." class="form-input" required />
+              </div>
+
+              <div>
+                <label class="text-white/40 text-xs uppercase tracking-widest block mb-2" style="letter-spacing: 0.18em;">Message</label>
+                <textarea name="message" rows="5" placeholder="Votre message..." class="form-input resize-none" required></textarea>
+              </div>
+
+              <button type="submit"
+                class="mt-2 w-full py-3 border border-white/40 text-white font-light text-sm uppercase tracking-widest hover:bg-white hover:text-black transition-all duration-300 rounded-sm"
+                style="letter-spacing: 0.2em;">
+                Envoyer →
+              </button>
+
+            </form>
+          </div>
+
+        </div>
+
+      </main>
+
+      <!-- Footer -->
+      <footer class="mt-20 bg-white text-black py-8">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-32">
+            <div class="text-center md:text-left">
+              <h3 class="text-2xl font-bold mb-2">Nael Doelsch</h3>
+              <p class="mb-1">Email : ndoelsch@gmail.com</p>
+              <p class="mb-1">Téléphone : +33 7 69 49 29 83</p>
+              <p>Localisation : Rennes, France</p>
+            </div>
+            <div class="hidden md:block h-24 w-px bg-gray-400"></div>
+            <a href="/contact" class="bg-black text-white px-8 py-3 rounded-lg font-bold hover:bg-gray-800 transition-colors duration-300">
+              Prendre contact
+            </a>
+          </div>
+          <div class="text-center mt-8 pt-6 border-t border-gray-300">
+            <p>&copy; 2025 Nael Doelsch. Tous droits réservés.</p>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

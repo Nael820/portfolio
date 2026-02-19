@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nael Doelsch - Projets</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body { font-family: 'Lato', sans-serif; }
+      h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+      @keyframes fadeIn  { from { opacity:0 } to { opacity:1 } }
+      @keyframes zoomIn  { from { transform:scale(.9); opacity:0 } to { transform:scale(1); opacity:1 } }
+      @keyframes fadeUp  { to { opacity: 1; transform: translateY(0); } }
+
+      .anim-fade { animation: fadeIn .2s ease; }
+      .anim-zoom { animation: zoomIn .25s cubic-bezier(.25,.8,.25,1); }
+      #lightbox  { z-index: 9999 !important; }
+
+      .anim {
+        animation: fadeUp 0.9s ease forwards;
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      .divider-line {
+        width: 60px;
+        height: 2px;
+        background: rgba(255,255,255,0.5);
+        margin-bottom: 1rem;
+      }
+    </style>
+  </head>
+  <body class="bg-cover bg-center bg-fixed min-h-screen" style="background-image: url('/image/fond.jpg');">
+
+    <!-- Lightbox -->
+    <div id="lightbox"
+         class="hidden fixed inset-0 z-50 items-center justify-center bg-black/80 backdrop-blur-md cursor-pointer anim-fade"
+         onclick="closeLightbox()">
+      <button onclick="closeLightbox()" class="absolute top-5 right-7 text-white/70 hover:text-white text-4xl leading-none cursor-pointer">✕</button>
+      <img id="lightbox-img" src="" alt=""
+           class="max-w-[90vw] max-h-[88vh] shadow-2xl cursor-default anim-zoom"
+           onclick="event.stopPropagation()">
+    </div>
+
+    <div id="app"></div>
+
+    <div class="pt-2 relative z-10 flex flex-col min-h-screen">
+      <main class="flex-1 max-w-5xl mx-auto w-full px-6 pt-10 pb-20">
+
+        <!-- Titre page -->
+        <div class="text-center mb-24" style="display: inline-block; left: 50%; position: relative; transform: translateX(-50%);">
+          <h1 class="text-3xl md:text-5xl font-bold text-white" style="letter-spacing: 0.15em;">
+            Mes Projets
+          </h1>
+          <div style="margin: 1rem auto 0; height: 2px; background: rgba(255,255,255,0.5);"></div>
+        </div>
+
+        <!-- PROJET 1 -->
+        <div class="anim w-full bg-white/10 backdrop-blur-sm rounded-3xl mb-20 p-8 md:p-10" style="animation-delay: 0.15s;">
+
+          <div class="divider-line"></div>
+          <h2 class="text-2xl md:text-3xl text-white mb-8">Dentelles et petits pois</h2>
+
+          <div class="flex flex-col md:flex-row gap-8">
+
+            <div class="w-full md:w-[440px] shrink-0 flex flex-col gap-6">
+              <div onclick="openLightbox('/image/projet_d_p.png')"
+                   class="h-[280px] overflow-hidden rounded-2xl cursor-pointer transition-all duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-[0_20px_40px_rgba(0,0,0,0.35)]">
+                <img src="/image/projet_d_p.png" alt="Screenshot 1" class="w-full h-full object-cover">
+              </div>
+              <div onclick="openLightbox('/image/projet_d_p_vign.png')"
+                   class="h-[280px] overflow-hidden rounded-2xl cursor-pointer transition-all duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-[0_20px_40px_rgba(0,0,0,0.35)]">
+                <img src="/image/projet_d_p_vign.png" alt="Screenshot 2" class="w-full h-full object-cover">
+              </div>
+            </div>
+
+            <div class="flex flex-col flex-1 gap-6">
+              <div class="h-[280px] flex flex-col justify-center px-8 py-6 text-white bg-white/5 rounded-2xl">
+                <span class="text-xs font-semibold uppercase tracking-widest text-white/40 mb-4 block" style="letter-spacing: 0.2em;">Projet Web</span>
+                <p class="text-white/70 leading-relaxed text-sm font-light mb-6">
+                  Lors de mon stage de deuxième année de BTS, j'ai développé un site web pour une professionnelle de l'événementiel. J'ai utilisé Bootstrap pour le design, Symfony pour sécuriser le développement en PHP (avec un système de connexion) et React pour dynamiser l'interface en JavaScript.
+                </p>
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 bg-white rounded-full overflow-hidden shadow flex items-center justify-center hover:scale-110 transition-transform duration-200">
+                    <img src="/image/react.png" alt="React" class="w-full h-full object-contain p-0">
+                  </div>
+                  <div class="w-12 h-12 bg-white rounded-full overflow-hidden shadow flex items-center justify-center hover:scale-110 transition-transform duration-200">
+                    <img src="/image/bootstrap.png" alt="Bootstrap" class="w-full h-full object-contain p-2">
+                  </div>
+                  <div class="w-12 h-12 bg-white rounded-full overflow-hidden shadow flex items-center justify-center hover:scale-110 transition-transform duration-200">
+                    <img src="/image/symfony.png" alt="Symfony" class="w-full h-full object-contain scale-125 md:scale-145">
+                  </div>
+                  <a href="https://dentellesetpetitspois.fr/" class="ml-auto text-xs font-light text-white border border-white/40 rounded-full px-5 py-2.5 hover:bg-white hover:text-black transition-all duration-200 whitespace-nowrap" style="letter-spacing: 0.08em;">Accéder au site →</a>
+                </div>
+              </div>
+
+              <div class="flex justify-center">
+                <div onclick="openLightbox('/image/projet_d_p_connexion.png')"
+                     class="h-[280px] w-[85%] overflow-hidden rounded-2xl cursor-pointer transition-all duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-[0_20px_40px_rgba(0,0,0,0.35)]">
+                  <img src="/image/projet_d_p_connexion.png" alt="Screenshot connexion" class="w-full h-full object-cover">
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- PROJET 2 -->
+        <div class="anim w-full bg-white/10 backdrop-blur-sm rounded-3xl mb-20 p-8 md:p-10" style="animation-delay: 0.3s;">
+
+          <div class="divider-line"></div>
+          <h2 class="text-2xl md:text-3xl text-white mb-8">SecNum / OpenClassrooms</h2>
+
+          <div class="flex flex-col md:flex-row-reverse gap-8">
+
+            <div class="w-full md:w-[440px] shrink-0 flex flex-col gap-6">
+              <div onclick="openLightbox('/image/openclassroom2.png')"
+                   class="h-[280px] overflow-hidden cursor-pointer transition-all duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-[0_20px_40px_rgba(0,0,0,0.35)] bg-white rounded-2xl flex items-center justify-center p-4">
+                <img src="/image/openclassroom2.png" alt="Screenshot 1" class="w-full h-full object-contain">
+              </div>
+              <div onclick="openLightbox('/image/openclassroom.png')"
+                   class="h-[280px] overflow-hidden cursor-pointer transition-all duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-[0_20px_40px_rgba(0,0,0,0.35)] bg-white rounded-2xl flex items-center justify-center p-4">
+                <img src="/image/openclassroom.png" alt="Screenshot 2" class="w-full h-full object-contain">
+              </div>
+            </div>
+
+            <div class="flex flex-col flex-1 gap-6">
+              <div class="h-[280px] flex flex-col justify-center px-8 py-6 text-white bg-white/5 rounded-2xl">
+                <span class="text-xs font-semibold uppercase tracking-widest text-white/40 mb-4 block" style="letter-spacing: 0.2em;">Certifications</span>
+                <p class="text-white/70 leading-relaxed text-sm font-light mb-6">
+                  J'ai obtenu plusieurs certifications afin de renforcer mes compétences, notamment en cybersécurité avec la certification SecNumAcadémie de l'ANSSI. J'ai également suivi plusieurs formations certifiantes sur OpenClassrooms, notamment en React, OWASP, HTML/CSS, JavaScript, Bootstrap et Design Thinking.
+                </p>
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 bg-white rounded-full overflow-hidden shadow flex items-center justify-center hover:scale-110 transition-transform duration-200">
+                    <img src="/image/bootstrap.png" alt="Bootstrap" class="w-full h-full object-contain p-2">
+                  </div>
+                  <div class="w-12 h-12 bg-white rounded-full overflow-hidden shadow flex items-center justify-center hover:scale-110 transition-transform duration-200">
+                    <img src="/image/react.png" alt="React" class="w-full h-full object-contain p-0">
+                  </div>
+                  <div class="w-12 h-12 bg-white rounded-full overflow-hidden shadow flex items-center justify-center hover:scale-110 transition-transform duration-200">
+                    <img src="/image/anssi.webp" alt="ANSSI" class="w-full h-full object-contain p-2">
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex justify-center">
+                <div onclick="openLightbox('/image/secnum.jpg')"
+                     class="h-[280px] w-[92%] overflow-hidden cursor-pointer transition-all duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-[0_20px_40px_rgba(0,0,0,0.35)]">
+                  <img src="/image/secnum.jpg" alt="Screenshot extra" class="w-full h-full object-cover">
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </main>
+
+      <!-- Footer -->
+      <footer class="mt-20 bg-white text-black py-8">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-32">
+            <div class="text-center md:text-left">
+              <h3 class="text-2xl font-bold mb-2">Nael Doelsch</h3>
+              <p class="mb-1">Email: ndoelsch@gmail.com</p>
+              <p class="mb-1">Téléphone: +33 7 69 49 29 83</p>
+              <p>Localisation: Rennes, France</p>
+            </div>
+            <div class="hidden md:block h-24 w-px bg-gray-400"></div>
+            <a href="/contact" class="bg-black text-white px-8 py-3 rounded-lg font-bold hover:bg-gray-800 transition-colors duration-300">
+              Prendre contact
+            </a>
+          </div>
+          <div class="text-center mt-8 pt-6 border-t border-gray-300">
+            <p>&copy; 2025 Nael Doelsch. Tous droits réservés.</p>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+
+    <script>
+      function openLightbox(src) {
+        const lb = document.getElementById('lightbox');
+        document.getElementById('lightbox-img').src = src;
+        lb.classList.remove('hidden');
+        lb.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeLightbox() {
+        const lb = document.getElementById('lightbox');
+        lb.classList.add('hidden');
+        lb.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+    </script>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

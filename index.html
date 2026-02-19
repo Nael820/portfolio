@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nael Doelsch - Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body { font-family: 'Lato', sans-serif; }
+      h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+      @keyframes fadeUp {
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .anim {
+        animation: fadeUp 0.9s ease forwards;
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      /* Titre hero : nom qui s'affiche lettre par lettre via clip */
+      @keyframes revealName {
+        from { clip-path: inset(0 100% 0 0); }
+        to   { clip-path: inset(0 0% 0 0); }
+      }
+      .reveal-name {
+        animation: revealName 1.2s cubic-bezier(0.77,0,0.18,1) forwards;
+        clip-path: inset(0 100% 0 0);
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+      }
+      .fade-in {
+        animation: fadeIn 1s ease forwards;
+        opacity: 0;
+      }
+
+      .divider-line {
+        width: 60px;
+        height: 2px;
+        background: rgba(255,255,255,0.5);
+        margin: 1.5rem 0;
+      }
+    </style>
+  </head>
+  <body class="bg-cover bg-center bg-fixed min-h-screen" style="background-image: url('/image/fond.jpg');">
+
+    <div id="app"></div>
+
+    <div class="pt-2 relative z-10 flex flex-col min-h-screen">
+      <main class="flex-1 max-w-5xl mx-auto w-full px-6 pt-10 pb-20">
+
+        <!-- Titre hero : différent des autres pages -->
+        <div class="text-center mb-20" style="animation-delay: 0s;">
+          <p class="fade-in text-white/40 text-xs uppercase tracking-widest mb-4 font-light" style="letter-spacing: 0.35em; animation-delay: 0.1s;">Portfolio</p>
+          <h1 class="reveal-name text-4xl md:text-7xl font-bold text-white" style="letter-spacing: 0.05em; animation-delay: 0.2s;">
+            Nael Doelsch
+          </h1>
+          <p class="fade-in text-white/55 text-base md:text-lg font-light italic mt-3" style="animation-delay: 0.9s;">
+            Développeur web &amp; applications
+          </p>
+        </div>
+
+        <!-- Bloc principal -->
+        <div class="anim flex flex-col-reverse md:flex-row gap-10 items-center w-full" style="animation-delay: 0.4s;">
+
+          <!-- Colonne gauche : texte + compétences -->
+          <div class="flex flex-col gap-10 w-full md:w-[500px]">
+
+            <!-- Description -->
+            <div>
+              <div class="divider-line"></div>
+              <h2 class="text-xl md:text-2xl text-white mb-4">Qui suis-je ?</h2>
+              <p class="text-white/70 text-base leading-relaxed font-light">
+                Développeur en dernière année de Bachelor Informatique, actuellement à la recherche d'une alternance pour l'année prochaine afin de poursuivre en première année de Mastère.
+              </p>
+            </div>
+
+            <!-- Compétences -->
+            <div>
+              <div class="divider-line"></div>
+              <h2 class="text-xl md:text-2xl text-white mb-6">Technologies que j'utilise</h2>
+
+              <div class="flex flex-col items-center gap-4">
+                <div class="flex gap-8">
+                  <div class="w-24 h-24 md:w-28 md:h-28 bg-white rounded-full overflow-hidden hover:scale-110 transition-transform duration-300 shadow-lg flex items-center justify-center">
+                    <img src="/image/react.png" alt="React" class="w-full h-full object-contain p-0">
+                  </div>
+                  <div class="w-24 h-24 md:w-28 md:h-28 bg-white rounded-full overflow-hidden hover:scale-110 transition-transform duration-300 shadow-lg flex items-center justify-center">
+                    <img src="/image/symfony.png" alt="Symfony" class="w-full h-full object-contain scale-125 md:scale-145">
+                  </div>
+                </div>
+
+                <div class="w-48 border-t border-white/20"></div>
+
+                <div class="flex gap-8">
+                  <div class="w-20 h-20 md:w-24 md:h-24 bg-white rounded-full overflow-hidden hover:scale-110 transition-transform duration-300 shadow-lg flex items-center justify-center">
+                    <img src="/image/bootstrap.png" alt="Bootstrap" class="w-full h-full object-contain p-4">
+                  </div>
+                  <div class="w-20 h-20 md:w-24 md:h-24 bg-white rounded-full overflow-hidden hover:scale-110 transition-transform duration-300 shadow-lg flex items-center justify-center">
+                    <img src="/image/tailwind.png" alt="Tailwind" class="w-full h-full object-contain p-4">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Colonne droite : photo -->
+          <div class="w-full max-w-sm md:w-[460px] md:h-[560px] overflow-hidden rounded-2xl shadow-2xl" style="box-shadow: 0 30px 80px rgba(0,0,0,0.5);">
+            <img src="/image/pp.jpg" alt="Photo de profil" class="w-full h-full object-cover">
+          </div>
+
+        </div>
+
+      </main>
+
+      <!-- Footer -->
+      <footer class="mt-20 bg-white text-black py-8">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-32">
+            <div class="text-center md:text-left">
+              <h3 class="text-2xl font-bold mb-2">Nael Doelsch</h3>
+              <p class="mb-1">Email: ndoelsch@gmail.com</p>
+              <p class="mb-1">Téléphone: +33 7 69 49 29 83</p>
+              <p>Localisation: Rennes, France</p>
+            </div>
+            <div class="hidden md:block h-24 w-px bg-gray-400"></div>
+            <a href="/contact" class="bg-black text-white px-8 py-3 rounded-lg font-bold hover:bg-gray-800 transition-colors duration-300">
+              Prendre contact
+            </a>
+          </div>
+          <div class="text-center mt-8 pt-6 border-t border-gray-300">
+            <p>&copy; 2025 Nael Doelsch. Tous droits réservés.</p>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
